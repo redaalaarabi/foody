@@ -1,0 +1,1 @@
+import{a as e,c as t,r as n,s as r}from"./client-BDHVcv6q.js";var i={list(n={},i){return t(e.get(`/gallery`,{params:r(n),signal:i}))},adminList(e={},i){return t(n.get(`/gallery`,{params:r(e),signal:i}))},create(e){return t(n.post(`/gallery`,e))},update(e,r){return t(n.put(`/gallery/${e}`,r))},remove(e){return t(n.delete(`/gallery/${e}`))}};export{i as t};

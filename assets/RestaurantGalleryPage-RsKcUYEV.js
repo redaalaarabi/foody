@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-D3jfb0Ew.js";import{t}from"./GalleryManager-DzwTWV3T.js";var n=e();function r(){return(0,n.jsx)(t,{group:`RESTAURANT`},`RESTAURANT`)}export{r as default};

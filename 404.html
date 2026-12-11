@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+      Served as English and rewritten in place: PublicLayout sets documentElement.lang to whatever locale is
+      open, and Seo swaps the title, the description and the og: family per route. The cost of one document
+      instead of an en/ and a fr/ tree is that a crawler fetching this before scripts run reads the English
+      strings below while a French visitor sees French. Both are true of the same file, so the fallback copy
+      here has to stay in step with src/i18n/en.ts.
+    -->
+
+    <!--
+      The parser commits to an encoding before it has seen anything else, so this is the first element and it
+      has to fall inside the first 1024 bytes of the response. Nothing raw in this document needs UTF-8 —
+      the ampersands in the titles go through entities — but the strings Seo writes into these same tags at
+      runtime do, and a guessed encoding would mangle them in the share card.
+    -->
+    <meta charset="UTF-8" />
+    <!--
+      Three decisions in one attribute. width=device-width plus initial-scale=1 is the measure every
+      breakpoint in the stylesheet is keyed against, and zoom is deliberately left enabled: someone who
+      needs 200% gets 200%. viewport-fit=cover tells a phone with a cutout to paint the page underneath it —
+      worth knowing that no rule in src/styles reads a safe-area inset today, so anything pinned to the
+      bottom edge lands under the home indicator on that device.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Foody: Craft Smash Burgers, Sandwiches &amp; Grill Plates</title>
+    <!--
+      This pair is `meta.defaultTitle` and `meta.defaultDescription` from src/i18n/en.ts, with the ampersand
+      as an entity. Change the dictionary and change it here too, or the pre-JS document and the rendered one
+      start disagreeing and the SERP snippet drifts from what the page says.
+    -->
+    <meta
+      name="description"
+      content="Fresh food cooked to order. Lacy-crust smash burgers, carved sandwiches, and fire-grilled plates prepared daily. Dine in or order takeout."
+    />
+    <!--
+      Browser chrome tint on mobile. It is a standalone value, not a token read from src/styles/index.css,
+      and public/site.webmanifest declares a different colour for the installed window — the tab and the
+      standalone app do not match. If either moves, move both.
+    -->
+    <meta name="theme-color" content="#16263d" />
+    <!--
+      Every file named here is output of brand/build-brand.mjs; a hand-edited copy under public/ is gone on
+      the next run of that script. The SVG is what modern browsers draw crisply at any size, the 32 px PNG is
+      for the clients that ignore an SVG icon (older Safari, most link-preview bots), and apple-touch-icon
+      has to be a PNG iOS scales down itself — it takes no `sizes` attribute and no SVG at all.
+    -->
+    <link rel="icon" href="/foody/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/foody/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/foody/apple-touch-icon.png" />
+    <!-- Add to home screen on Android: name, start_url and the 180/512 icon pair live in the file itself. -->
+    <link rel="manifest" href="/foody/site.webmanifest" />
+    <!--
+      The share-card defaults, read by whoever fetches the document without running scripts. Note the og:
+      family hangs off `property` while twitter and description hang off `name`; Seo is written to find each
+      one by the right attribute, so a tag moved between the two silently stops being updated.
+    -->
+    <meta property="og:site_name" content="Foody" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Foody: Craft Smash Burgers, Sandwiches &amp; Grill Plates" />
+    <meta
+      property="og:description"
+      content="Lacy-crust smash burgers, carved artisan sandwiches, and fire-grilled plates prepared daily from scratch."
+    />
+    <!--
+      A different sentence from the description above: this card text doesn't match `meta.defaultDescription`
+      word for word. Seo overwrites both from the dictionary on mount, so the difference is only ever seen
+      in the document before scripts run.
+    -->
+    <meta property="og:image" content="/foody/og-image.jpg" />
+    <!-- 1200x630 is the exact size of the raster the brand script writes, so a card can lay out without
+         measuring. The image path here carries no origin, which the spec doesn't allow; Seo promotes it to a
+         full URL on mount, so this only bites a crawler that reads the raw document and won't resolve one. -->
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <!-- Asks for the wide card. There is no twitter:title or twitter:description on purpose: those fall
+         back to the og: pair above, and a second copy of the same two strings would drift. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Dish photos are usually served from /uploads on this origin, but a stored URL can point at Unsplash
+      instead — src/utils/image.ts re-crops those on request (w, q, auto, fit), so the first photo on a page
+      would otherwise pay a DNS lookup, a TCP handshake and a TLS negotiation to a host the browser has never
+      met. `crossorigin` marks the connection as one made in CORS mode, which is what a fetch or a font
+      request is; an ordinary <img> load is not, so this only pays off for the requests that are.
+    -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <!--
+      Deliberately nothing else in here. No stylesheet link, no font link, no script tag for the bundle:
+      main.tsx imports the fonts and the token file as side effects, and what the build emits has hashed
+      names. A hand-written href could only ever point at a file that no longer exists.
+    -->
+    <script type="module" crossorigin src="/foody/assets/index-DJjMrjp0.js"></script>
+    <link rel="modulepreload" crossorigin href="/foody/assets/jsx-runtime-D3jfb0Ew.js">
+    <link rel="modulepreload" crossorigin href="/foody/assets/cn-BJHwgGqK.js">
+    <link rel="modulepreload" crossorigin href="/foody/assets/client-BDHVcv6q.js">
+    <link rel="stylesheet" crossorigin href="/foody/assets/index-D-gITa-B.css">
+  </head>
+  <body>
+    <!--
+      THESIS: Foody presents every dish with vibrant craft: a framed lithographed label, rich condiment
+        inks and a die-cut sticker for every state.
+      OWN-WORLD: midnight-blue fields, punch-pink action ink, radiant orange stickers, label-white stock, deep midnight ink;
+        Big Shoulders Inline / Display / Stencil over Barlow; double-rule label frames, arched photo windows,
+        round die-cut stickers, ruled cells; depth only by layers sitting on layers.
+      STORY: the visitor sees the signature dish wearing its price, learns this is a premium-casual burger and
+        sandwich kitchen that is open now, and taps "See the menu" or "Find us".
+    -->
+    <!--
+      The menu, the hours and the open/closed state are all rendered by React, so a visitor with scripts off
+      gets this one sentence and an empty #root. It points them at the contact page, which is where the phone
+      number and the hours are shown. Left in English: it isn't in an i18n dictionary, so it can't switch.
+    -->
+    <noscript>Foody needs JavaScript to show the menu. You can still call us or visit: details are on the contact page.</noscript>
+    <!-- main.tsx looks this id up and throws when it's missing, so renaming it is a two-file change. -->
+    <div id="root"></div>
+    <!--
+      Root-relative to the Vite project, not to the repo; the build replaces it with the hashed entry chunk
+      under assets/. type="module" defers, which is why it can sit below #root instead of in the head — a
+      classic script in this position would run before the parser had reached the div.
+    -->
+  </body>
+</html>
