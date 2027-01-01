@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Static pages. Replace https://foody.example with the production domain at deploy time. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://foody.example/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://foody.example/fr"/></url>
-  <url><loc>https://foody.example/menu</loc><xhtml:link rel="alternate" hreflang="fr" href="https://foody.example/fr/menu"/></url>
-  <url><loc>https://foody.example/gallery</loc><xhtml:link rel="alternate" hreflang="fr" href="https://foody.example/fr/gallery"/></url>
-  <url><loc>https://foody.example/gallery/restaurant</loc><xhtml:link rel="alternate" hreflang="fr" href="https://foody.example/fr/gallery/restaurant"/></url>
-  <url><loc>https://foody.example/about</loc><xhtml:link rel="alternate" hreflang="fr" href="https://foody.example/fr/about"/></url>
-  <url><loc>https://foody.example/contact</loc><xhtml:link rel="alternate" hreflang="fr" href="https://foody.example/fr/contact"/></url>
+  <url><loc>https://redaalaarabi.github.io/foody/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://redaalaarabi.github.io/foody/fr"/></url>
+  <url><loc>https://redaalaarabi.github.io/foody/menu</loc><xhtml:link rel="alternate" hreflang="fr" href="https://redaalaarabi.github.io/foody/fr/menu"/></url>
+  <url><loc>https://redaalaarabi.github.io/foody/gallery</loc><xhtml:link rel="alternate" hreflang="fr" href="https://redaalaarabi.github.io/foody/fr/gallery"/></url>
+  <url><loc>https://redaalaarabi.github.io/foody/gallery/restaurant</loc><xhtml:link rel="alternate" hreflang="fr" href="https://redaalaarabi.github.io/foody/fr/gallery/restaurant"/></url>
+  <url><loc>https://redaalaarabi.github.io/foody/about</loc><xhtml:link rel="alternate" hreflang="fr" href="https://redaalaarabi.github.io/foody/fr/about"/></url>
+  <url><loc>https://redaalaarabi.github.io/foody/contact</loc><xhtml:link rel="alternate" hreflang="fr" href="https://redaalaarabi.github.io/foody/fr/contact"/></url>
 </urlset>
